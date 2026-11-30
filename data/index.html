@@ -917,7 +917,7 @@
               Upgrade ESPAsyncWebServer von 3.6.0 auf 3.6.2.<br>
               Korrektur Import historischer Viertelstundenhöchstverbrauchswerte: Der Siemens Zähler speichert die Höchstwerte mit Ende der Viertelstunde, AMIS-Leser jedoch mit dem Beginn.<br>
               <h3>Version 1.6.8</h3>
-              Verbesserung Webseite, siehe auch <a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/80">PR #80</a> (Danke Klaus)<br>
+              Verbesserung Webseite, siehe auch <a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/80">PR #80</a> (Danke Klaus)<br>
               <h3>Version 1.6.7</h3>
               Neue Einstellung "Deadband" für den Saldo 1.7.0-2.7.0 (Einstellungen/Allgemein, Standard 0 = deaktiviert).<br>
               - Liegt der vom Zähler gelieferte Saldo innerhalb von +- dem eingestellten Wert (in Watt), wird bei Rest, MQTT, ModbusTCP und der Shelly-Emulation ein Saldo von 0 ausgegeben.<br>
@@ -946,22 +946,22 @@
               <h3>Version 1.6.4</h3>
               Von GH Copilot vorgeschlagene Stabilitätsverbesserungen umgesetzt.<br>
               <h3>Version 1.6.3</h3>
-              Shelly Emulation auch per HTTP inkl. Ankündigung per mDNS (<code>/shelly</code>, <code>/rpc/&lt;Methode&gt;</code>) für Speicher, die den Shelly selbst im Netzwerk suchen (z.B. Solakon One, Hoymiles, Anker) <a href="https://github.com/mgerhard74/amis_smartmeter_reader/issues/36">Issue #36</a><br>
+              Shelly Emulation auch per HTTP inkl. Ankündigung per mDNS (<code>/shelly</code>, <code>/rpc/&lt;Methode&gt;</code>) für Speicher, die den Shelly selbst im Netzwerk suchen (z.B. Solakon One, Hoymiles, Anker) <a href="https://github.com/openmeter-at/amis_smartmeter_reader/issues/36">Issue #36</a><br>
               <h3>Version 1.6.2</h3>
-              Fix für Internetausfall in Verbindung mit aktivem Thingspeak Upload <a href="https://github.com/mgerhard74/amis_smartmeter_reader/issues/64">Issue #64</a><br>
+              Fix für Internetausfall in Verbindung mit aktivem Thingspeak Upload <a href="https://github.com/openmeter-at/amis_smartmeter_reader/issues/64">Issue #64</a><br>
               <h3>Version 1.6.1</h3>
               Logging verringert:<br>
               - Uhrzeitsynchronisation wird nur geloggt, wenn Differenz größer als eine Sekunde.<br>
               - MQTT, ThingSpeak und WiFi: Es werden nur 2 Fehlversuche im Log protokolliert.<br>
               <h3>Version 1.6.0</h3>
-              Fix von <a href="https://github.com/mgerhard74/amis_smartmeter_reader/issues/57">Issue #57</a>: MQTT Connection unstable since 1.5.9<br>
+              Fix von <a href="https://github.com/openmeter-at/amis_smartmeter_reader/issues/57">Issue #57</a>: MQTT Connection unstable since 1.5.9<br>
               Failsafe-Mode: Wenn der Leser innerhalb von 90 Sekunden 5 Mal rebootet wird er in den Failsafe-Mode gebracht.<br>
               - Dabei erstellt er einen WiFi Accesspoint (SSID=AMIS_FAILSAFE, IP=192.168.4.1).
               - In diesem Modus kann man nur eine neue Firmware aufspielen (<a href="http://192.168.4.1/">http://192.168.4.1/</a>).<br>
               - Der Firmware-Dateiname muss mit "firmware" beginnen und mit ".bin" enden.<br>
               - Von außen ist diese Modus am Blinken im 2-Sekunden-Takt zu erkennen.<br>
               - Spätestens nach 5 Minuten rebootet das System wieder und das Spiel beginnt von vorne.<br>
-              - Details: siehe <a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/48">PR #48</a> (Danke Karl)<br>
+              - Details: siehe <a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/48">PR #48</a> (Danke Karl)<br>
               <h3>Version 1.5.9</h3>
               Beim MQTT publish wird die Uhrzeit wieder richtig ausgegeben.<br>
               Wifi, MQTT und ThingSpeak: Verbindungsversuche werden nach 3 Fehlschlägen nicht mehr protokolliert.<br>
@@ -982,8 +982,8 @@
               ThingSpeak Upload prüft vor dem Senden, ob überhaupt eine Netzwerkverbindung besteht.<br>
               Zur besseren Fehleranalyse werden mehr Exceptioninformationen gespeichert.<br>
               <h3>Version 1.5.7</h3>
-              <a href="https://github.com/mgerhard74/amis_smartmeter_reader/issues/41">Issue #41</a>: Bug beim Start des Lesers behoben. (IP per DHCP)<br>
-              Einfache Shelly Emulation für die Marstek B2500 Speicherbatterie. Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/42">pull request #42</a>, danke Karl für die Mitarbeit)<br>
+              <a href="https://github.com/openmeter-at/amis_smartmeter_reader/issues/41">Issue #41</a>: Bug beim Start des Lesers behoben. (IP per DHCP)<br>
+              Einfache Shelly Emulation für die Marstek B2500 Speicherbatterie. Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/42">pull request #42</a>, danke Karl für die Mitarbeit)<br>
               <h3>Version 1.5.5</h3>
               Im AP-Modus (wenn Jumper gesetzt), werden außer dem Leser und dem Webserver keine zusätzlichen Dienste gestartet. Es werden auch keine Konfigurationen gelesen.<br>
               Dies soll verhindern, dass durch Fehlkonfigurationen, der Leser in einer Dauer-Reboot-Schleife hängt und nicht mehr über Webinterface konfigurierbar ist.<br>
@@ -1000,7 +1000,7 @@
               Weitere Sourcecode Überarbeitung.<br>
               github workflows für Prüfung (cpplint) und automatisierte builds aktiviert.<br>
               Exceptiondumps um Informationen erweitert.<br>
-              Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/30">pull request #30</a>, danke Stefan für die Mitarbeit)
+              Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/30">pull request #30</a>, danke Stefan für die Mitarbeit)
               <br>
               <h3>Version 1.5.2</h3>
               Bei einer Exception (Neustart wegen Fehler) wird eine minimale Dumpinformation in das Verzeichnis "/crashes" geschrieben.<br>
@@ -1008,7 +1008,7 @@
               Einstellung, ob Webserverdaten aus dem Firmwareimage verwendet werden sollen im Menü Allgemein.<br>
               Fixing: Anzeige der Spannung VCC auf der Statusseite.<br>
               Sourcecode weiter aufgeräumt.<br>
-              Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/29">pull request #29</a>, danke Stefan für die Mitarbeit)
+              Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/29">pull request #29</a>, danke Stefan für die Mitarbeit)
               <br>
               <h3>Version 1.5.1</h3>
               ESPAsyncWebserver auf Version 3.6.0 upgedatet<br>
@@ -1016,21 +1016,21 @@
               Aktivierbares Developer-Menü eingebaut<br>
               Maintainer- &amp; Developer-Optionen (wieder) eingebaut.<br>
               Den Sourcecode weiter modularisiert und aufgeräumt.
-              Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/28">pull request #28</a>, danke Stefan für die Mitarbeit)
+              Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/28">pull request #28</a>, danke Stefan für die Mitarbeit)
               <br>
               <h3>Version 1.5.0</h3>
               ESPAsyncTCP auf Version 2.0.0 upgedatet<br>
               MODBUS (Smartmeter) Simulation neu implementiert.<br>
               Vorbelegung & Wertebeschränkung in der Weboberfläche verbessert<br>
               Den Sourcecode weiter modularisiert und aufgeräumt.<br>
-              Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/25">pull request #25</a>, danke Stefan für die Mitarbeit)
+              Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/25">pull request #25</a>, danke Stefan für die Mitarbeit)
               <br>
               <h3>Version 1.4.6</h3>
               Die Gerätenummer/Seriennummer des Zählers wird nun ausgelesen.<br>
               Begonnen, den Sourcecode zu modularisieren und aufzuräumen.
               <br>
               <h3>Version 1.4.5</h3>
-              Home Assistant MQTT Discovery Support hinzugefügt, Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/23">pull request #23</a>, danke Daniel für die Mitarbeit)
+              Home Assistant MQTT Discovery Support hinzugefügt, Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/23">pull request #23</a>, danke Daniel für die Mitarbeit)
               <br>
               <h3>Version 1.4.4</h3>
               Ausgabe der Zeit (Sekunden ab 1.1.1970) des Smartmeters in der REST und MQTT-Schnittstelle
@@ -1056,7 +1056,7 @@
               <h3>Version 1.2.9</h3>
               Per ModbusTCP kann nun auch direkt die Adresse 40097 für den Saldo (32Bit sw. float) abgefragt werden.<br>
               <h3>Version 1.2.8</h3>
-              Diverse kleine Verbesserungen (Webserverzugriff). Details auf Github (<a href="https://github.com/mgerhard74/amis_smartmeter_reader/pull/2">pull request #2</a>) <br>
+              Diverse kleine Verbesserungen (Webserverzugriff). Details auf Github (<a href="https://github.com/openmeter-at/amis_smartmeter_reader/pull/2">pull request #2</a>) <br>
               <h3>Version 1.2.7</h3>
               * Amis-Reader fungiert als Smartmeter-Emulator per Modbus-TCP auf Port 502.<br>
               Funktioniert mit Gen24. Stark vereinfacht auf das tatsächliche Fxxxxxs-Polling.
