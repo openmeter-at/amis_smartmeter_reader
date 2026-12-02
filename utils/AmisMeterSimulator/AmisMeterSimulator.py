@@ -501,8 +501,8 @@ class AmisMeter:
         data += bytes([0x01]) # Version
         data += bytes([0x0e]) # 02 = Medium Elektrizität --> hier 0x0e
         data += bytes([self.accessNumber & 0xff]);  self.accessNumber += 1 # accesscounter (laufender Zähler - erhöht sich bei jeder Ausgabe)
-        data += bytes([0x50]) # status;                  // undefined              0x50
-        data += bytes([0x05, 0x00]) # signature;              // undefined              0x05
+        data += bytes([0x00]) # status
+        data += bytes([0x50, 0x05]) # configuration word 0x0550: security mode 5 (AES-128-CBC), 5 encrypted blocks
         data += self.getMBUS_SND_UD()
         data = self.encryptData(data)
 
