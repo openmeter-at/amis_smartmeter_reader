@@ -123,7 +123,9 @@ private:
     uint32_t _stateErrorCnt;
     uint32_t _stateErrorMax;
 
-    uint8_t _serialReadBuffer[128];
+    // Ein loop()-Durchlauf liest bis zu 120 Byte (loop) + 3 x 32 Byte (fetchSerialData in main.cpp) = 216 Byte,
+    // bevor verarbeitet wird; beim Verrechnungsdatensatz mit 9600 Bd kommt das auch vor.
+    uint8_t _serialReadBuffer[256];
     size_t _serialReadBufferIdx=0;
     //unsigned long _lastSerialEvent;
     uint8_t _bytesInBufferExpectd;
@@ -148,6 +150,7 @@ private:
     File _billingDataset;
     size_t _billingDatasetRead=0;
     size_t _billingDatasetReadPrev=0;
+    size_t _billingDatasetFlushed=0;
     bool _billingDatasetComplete=false; // nur dann <ident>_vd.txt ersetzen
 };
 
