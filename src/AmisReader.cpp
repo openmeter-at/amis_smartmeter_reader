@@ -299,6 +299,11 @@ void AmisReaderClass::init(uint8_t serialNo)
     } else {
         _serial = nullptr;
     }
+    if (_serial != nullptr) {
+        // Verrechnungsdatensatz mit 9600 Bd: LittleFS-Schreiben haelt loop() mitunter mehrere 100 ms auf,
+        // der Standardpuffer (256 Byte) reicht bei 9600 Bd nur ~0,27 s.
+        _serial->setRxBufferSize(1024);
+    }
 
     clearSerialRx();
 }
@@ -373,7 +378,7 @@ void AmisReaderClass::readBillingDataset() {
     _bytesInBufferExpectd = 0;
     _serialReadBufferIdx = 0;
     clearSerialRx();
-    LOG_IP("Start reading billing dataset (Verrechnungsdatensatz). Needs about 5-6 minutes!");
+    LOG_IP("Start reading billing dataset (Verrechnungsdatensatz). Needs about 1 minute (5-6 minutes at 300 baud).");
 }
 
 void AmisReaderClass::handleIecActions(uint8_t act)
@@ -460,17 +465,24 @@ void AmisReaderClass::processStateSerialnumber(const uint32_t msNow)
     } else if (_state == requestReaderSerial) {
         // Geräteadresse lesen (IEC 62056-21 Mode "C", libamis IecReader):
         // "/?!" mit 300 Bd 7E1, Antwort "/SATx<Identifikation>", dann Break (nur Seriennummer)
-        // oder ACK 0 0 0 und Verrechnungsdatensatz mit 300 Bd (wie bisher: geht nur mit 300 Bd)
+        // oder ACK und Verrechnungsdatensatz mit hoechstens 9600 Bd (Rueckfall auf 300 Bd, siehe unten)
         _iec.abort();
         _serialReadBufferIdx = 0;
         clearSerialRx();
         amis::IecReader::Mode mode = amis::IecReader::Mode::kIdentOnly;
         if (_billingDataset) {
             mode = amis::IecReader::Mode::kReadout;
-            _iec.set_max_baud_char('0');
-            _iec.set_total_timeout_ms(15u * 60u * 1000u); // dauert mit 300 Bd etwa 5-6 Minuten
+            // Hoechstens 9600 Bd: der Lesekopf (ESP8266) empfaengt am TD-3511 9600 Bd, 19200 Bd aber nicht.
+            // Die erste Quittung lehnt der Zaehler immer ab; die Wiederholung mit derselben Baudrate bringt die
+            // Daten in gut 30 s statt 5-6 Minuten. Kommt bei 9600 Bd nichts Lesbares, faellt libamis von selbst
+            // auf 300 Bd zurueck (Break, neue Anfrage).
+            _iec.set_max_baud_char('5');
+            _iec.set_repeat_fast_ack(true);
+            _iec.set_baud_fallback(true);
+            _iec.set_total_timeout_ms(15u * 60u * 1000u); // reicht auch nach Rueckfall auf 300 Bd (5-6 Minuten)
             _billingDatasetRead = 0;
             _billingDatasetReadPrev = 0;
+            _billingDatasetFlushed = 0;
         }
         LOG_DP("Requesting serialnumber");
         handleIecActions(_iec.begin(mode, msNow));
@@ -505,7 +517,12 @@ void AmisReaderClass::processStateSerialnumber(const uint32_t msNow)
             }
         }
         if (_billingDataset && _billingDatasetRead > _billingDatasetReadPrev + 20) {
-            _billingDataset.flush();
+            // Nur selten flushen: ein flush() dauert auf LittleFS mitunter ueber 1 s, bei 9600 Bd gehen dann
+            // Zeichen verloren (Empfangspuffer 1024 Byte reicht ~1 s)
+            if (_billingDatasetRead > _billingDatasetFlushed + 4096) {
+                _billingDataset.flush();
+                _billingDatasetFlushed = _billingDatasetRead;
+            }
             _billingDatasetReadPrev = _billingDatasetRead;
             _stateLastSetMs = msNow;
         }
@@ -515,7 +532,7 @@ void AmisReaderClass::processStateSerialnumber(const uint32_t msNow)
             _logSerialPending = false;
             LOGF_IP("Serialnumber %s found", _serialNumber);
             if (_billingDataset) {
-                LOG_IP("Requesting whole billing dataset with 300 baud.");
+                LOG_IP("Requesting whole billing dataset (up to 9600 baud).");
             }
         }
 
