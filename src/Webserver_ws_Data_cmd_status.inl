@@ -80,7 +80,7 @@ static String getStatusJsonInfoLibrary()
   "library_ESPAsyncUDP": "0.0.0-alpha+sha.697c75a025",
   "library_ESPAsyncTCP": "2.0.0",
   "library_ESPAsyncWebServer": "3.6.0",
-  "library_libamis": "0.6.0"
+  "library_libamis": "0.6.1"
 }
 */
     DynamicJsonDocument doc(448);
